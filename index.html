@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07110e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="24H Sans Tabac">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>24H SANS TABAC</title>
+<style>
+:root{color-scheme:dark;--bg:#07110e;--panel:#101d18;--panel2:#15251e;--line:#263b31;--green:#63e6a5;--muted:#9bb1a5;--white:#f2faf5;--orange:#ffbd75}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#153328 0,#07110e 55%);color:var(--white);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+main{max-width:720px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:900;letter-spacing:1.8px;font-size:14px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:7px 10px;border-radius:99px}
+h1{font-size:clamp(30px,8vw,46px);line-height:1.02;margin:8px 0 10px;letter-spacing:-1.8px}h1 em{font-style:normal;color:var(--green)}.sub{color:var(--muted);line-height:1.5;margin:0 0 22px}
+.card{background:linear-gradient(145deg,#14251e,#0d1914);border:1px solid var(--line);border-radius:22px;padding:19px;margin:13px 0;box-shadow:0 12px 35px #0003}
+.eyebrow{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+.counter{font-size:clamp(36px,10vw,56px);font-weight:850;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin:8px 0 3px}.since{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.stat{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:16px}.stat b{display:block;font-size:23px;margin:5px 0;color:var(--green)}.stat small{color:var(--muted)}
+.progress{height:8px;background:#24372e;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress div{height:100%;background:linear-gradient(90deg,#42bd83,#9af3bd);width:0%;transition:width .3s}
+h2{font-size:19px;margin:0 0 12px}.benefit{font-size:21px;font-weight:800;line-height:1.25;margin:9px 0}.bodycopy{color:#c0d2c8;line-height:1.55;font-size:14px}.small{font-size:12px;color:var(--muted);line-height:1.5}
+button,.btn{border:0;border-radius:14px;padding:14px 16px;font-size:14px;font-weight:800;cursor:pointer;background:var(--green);color:#062015;width:100%;margin-top:9px}
+button.secondary{background:#1b3026;color:var(--white);border:1px solid var(--line)}button.danger{background:#3b211b;color:#ffd5c2;border:1px solid #684033}
+.row{display:flex;gap:9px}.row>*{flex:1}
+input{width:100%;background:#08130f;border:1px solid var(--line);border-radius:12px;color:white;padding:13px;font:inherit;margin:7px 0 10px}
+.timeline{display:grid;gap:9px}.mile{display:flex;gap:12px;padding:12px;background:#0b1712;border:1px solid var(--line);border-radius:14px}.dot{width:9px;height:9px;background:var(--green);border-radius:50%;margin-top:6px;flex:none}.mile b{font-size:13px}.mile p{margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.sos{background:linear-gradient(130deg,#40251b,#241a17);border-color:#684333}.sos button{background:var(--orange);color:#28170a}
+footer{text-align:center;color:#789084;font-size:11px;padding:18px 8px}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:34px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">24H <span>SANS TABAC</span></div><div class="tag">TON NOUVEAU DÉPART</div></header>
+<h1>Reprends le contrôle.<br><em>Respire librement.</em></h1>
+<p class="sub">Chaque heure sans cigarette est une victoire. Suis tes progrès, comprends ce que ton corps récupère et garde le cap.</p>
+
+<section class="card">
+ <div class="eyebrow">Ton temps sans tabac</div>
+ <div class="counter" id="counter">00j 00h 00m</div>
+ <div class="since" id="since">Configure ta dernière cigarette pour commencer.</div>
+ <div class="progress"><div id="progress"></div></div>
+ <div class="small" id="progressLabel">Première étape : 24 heures sans tabac.</div>
+</section>
+
+<div class="grid">
+ <div class="stat"><small>Cigarettes évitées*</small><b id="avoided">0</b><small>par rapport à 15/jour</small></div>
+ <div class="stat"><small>Argent économisé*</small><b id="saved">0 DH</b><small>40 DH / paquet de 20</small></div>
+ <div class="stat"><small>Temps récupéré*</small><b id="time">0 h</b><small>à raison de 5 min/cigarette</small></div>
+ <div class="stat"><small>Prochaine étape</small><b id="next">24 h</b><small id="nextDesc">Premier cap</small></div>
+</div>
+<p class="small">*Estimations calculées sur une ancienne consommation de 15 cigarettes/jour. Elles ne constituent pas une mesure médicale.</p>
+
+<section class="card">
+ <div class="eyebrow">Ton bénéfice du moment</div>
+ <h2 id="benefitTitle">Le corps commence à récupérer</h2>
+ <div class="benefit" id="benefitHeadline">Chaque heure compte.</div>
+ <p class="bodycopy" id="benefitText">Configure l'heure de ta dernière cigarette pour afficher la chronologie adaptée à ton arrêt.</p>
+ <button class="secondary" id="notifyBtn">Activer les rappels horaires</button>
+ <p class="small" id="notifyStatus">Les rappels peuvent fonctionner lorsque l'application reste ouverte. iOS ne garantit pas les notifications horaires en arrière-plan pour une PWA.</p>
+</section>
+
+<section class="card sos">
+ <div class="eyebrow">Une envie de fumer ?</div><h2>Attends. L'envie va redescendre.</h2>
+ <p class="bodycopy">Éloigne-toi de la cigarette, bois un verre d'eau, respire lentement et change d'activité pendant quelques minutes.</p>
+ <button id="sosBtn">Lancer mon SOS anti-craquage · 5 min</button>
+ <p class="benefit" id="sosText"></p>
+</section>
+
+<section class="card">
+ <h2>Ta chronologie de récupération</h2>
+ <div class="timeline" id="timeline"></div>
+</section>
+
+<section class="card">
+ <h2>Paramètres</h2>
+ <label class="small" for="quitAt">Date et heure de ta dernière cigarette</label>
+ <input id="quitAt" type="datetime-local">
+ <div class="row"><button id="saveStart">Enregistrer le départ</button><button class="secondary" id="nowBtn">C'est maintenant</button></div>
+ <p class="small">Le compteur démarre à l'heure exacte choisie. Si tu as fumé depuis, mets à jour cette heure sans culpabiliser : l'important est de reprendre.</p>
+</section>
+<footer>24H SANS TABAC · Tes données restent sur cet appareil.<br>Les délais sont indicatifs et varient selon les personnes.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const milestones=[
+ {h:0,t:"Maintenant",head:"Tu as pris ta décision.",body:"Le meilleur moment pour arrêter, c'est maintenant. Chaque cigarette non fumée évite une nouvelle exposition aux substances toxiques."},
+ {h:.33,t:"20 minutes",head:"Ton rythme cardiaque commence à se normaliser.",body:"Après la dernière cigarette, le rythme cardiaque et la pression artérielle commencent à diminuer."},
+ {h:12,t:"12 heures",head:"Le monoxyde de carbone baisse.",body:"Le taux de monoxyde de carbone dans le sang revient généralement vers la normale, ce qui améliore le transport de l'oxygène."},
+ {h:24,t:"24 heures",head:"Tu viens de franchir ton premier grand cap.",body:"Le monoxyde de carbone a été éliminé. Le risque cardiovasculaire commence à évoluer favorablement dès l'arrêt."},
+ {h:48,t:"48 heures",head:"Le goût et l'odorat commencent à revenir.",body:"Les terminaisons sensorielles peuvent commencer à récupérer. La nicotine est généralement éliminée de l'organisme en quelques jours."},
+ {h:72,t:"72 heures",head:"Tes bronches commencent à se relâcher.",body:"La respiration peut devenir plus facile. Le sevrage peut aussi être intense autour de cette période : c'est temporaire."},
+ {h:336,t:"2 semaines",head:"Ta circulation s'améliore.",body:"Entre 2 et 12 semaines, la circulation et la fonction pulmonaire peuvent s'améliorer."},
+ {h:720,t:"1 mois",head:"Tu consolides tes nouveaux réflexes.",body:"Les envies liées aux habitudes peuvent encore apparaître, mais elles deviennent généralement moins fréquentes."},
+ {h:2160,t:"3 mois",head:"Trois mois de liberté.",body:"La circulation et la fonction pulmonaire peuvent avoir progressé. Continue : les bénéfices s'accumulent."},
+ {h:6480,t:"9 mois",head:"Tes voies respiratoires récupèrent.",body:"Les cils des voies respiratoires récupèrent progressivement. La toux et l'essoufflement diminuent souvent."},
+ {h:8760,t:"1 an",head:"Un bénéfice majeur pour ton cœur.",body:"Le risque de maladie coronarienne est environ deux fois moins élevé que si tu continuais à fumer."},
+ {h:43800,t:"5 ans",head:"Ton risque cardiovasculaire continue de baisser.",body:"Le risque d'AVC diminue progressivement après l'arrêt."},
+ {h:87600,t:"10 ans",head:"Ton risque de cancer du poumon a fortement diminué.",body:"Le risque de mourir d'un cancer du poumon est environ deux fois moins élevé que chez une personne qui continue de fumer."},
+ {h:131400,t:"15 ans",head:"Ton cœur a parcouru un long chemin.",body:"Le risque de maladie coronarienne peut devenir proche de celui d'une personne n'ayant jamais fumé."}
+];
+let start=localStorage.getItem("quitAt");
+if(!start){start=new Date().toISOString();localStorage.setItem("quitAt",start)}
+function localInputValue(d){const z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}T${z(d.getHours())}:${z(d.getMinutes())}`}
+$("quitAt").value=localInputValue(new Date(start));
+function elapsed(){return Math.max(0,(Date.now()-new Date(start).getTime())/3600000)}
+function fmt(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:0}).format(n)}
+function render(){
+ const h=elapsed(),days=Math.floor(h/24),hrs=Math.floor(h%24),mins=Math.floor((h*60)%60);
+ $("counter").textContent=`${days}j ${String(hrs).padStart(2,"0")}h ${String(mins).padStart(2,"0")}m`;
+ $("since").textContent="Depuis le "+new Date(start).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"});
+ const avoided=Math.floor(h/24*15),saved=avoided*2;
+ $("avoided").textContent=fmt(avoided);$("saved").textContent=fmt(saved)+" DH";$("time").textContent=fmt(avoided*5/60)+" h";
+ let next=milestones.find(m=>m.h>h)||milestones[milestones.length-1];
+ $("next").textContent=next.t;$("nextDesc").textContent="Prochain cap";
+ const prev=[...milestones].reverse().find(m=>m.h<=h)||milestones[0];
+ const idx=milestones.indexOf(prev),after=milestones[Math.min(idx+1,milestones.length-1)];
+ const pct=after.h===prev.h?100:Math.max(0,Math.min(100,(h-prev.h)/(after.h-prev.h)*100));
+ $("progress").style.width=pct+"%";$("progressLabel").textContent=`Progression vers ${after.t} : ${Math.round(pct)} %`;
+ $("benefitTitle").textContent=prev.t;$("benefitHeadline").textContent=prev.head;$("benefitText").textContent=prev.body;
+}
+function drawTimeline(){ $("timeline").innerHTML=milestones.slice(1).map(m=>`<div class="mile"><div class="dot"></div><div><b>${m.t} · ${m.head}</b><p>${m.body}</p></div></div>`).join("")}
+$("saveStart").onclick=()=>{const d=new Date($("quitAt").value);if(!isNaN(d)&&d.getTime()<=Date.now()){start=d.toISOString();localStorage.setItem("quitAt",start);render();alert("Départ enregistré. Continue, tu avances.")}else alert("Choisis une date et une heure valides, dans le passé ou maintenant.")};
+$("nowBtn").onclick=()=>{$("quitAt").value=localInputValue(new Date());$("saveStart").click()};
+const sosLines=["Une envie est une vague : laisse-la passer.","Bois un verre d'eau et change de pièce.","Respire lentement : inspire 4 secondes, expire 6 secondes.","Rappelle-toi pourquoi tu as commencé.","Cinq minutes sans céder : tu viens de reprendre le contrôle."];
+let sosTimer;
+$("sosBtn").onclick=()=>{let i=0;$("sosText").textContent=sosLines[0];clearInterval(sosTimer);$("sosBtn").textContent="SOS en cours · 5:00";let left=300;sosTimer=setInterval(()=>{left--;if(left%60===0)$("sosText").textContent=sosLines[Math.min(4,Math.floor((300-left)/60))];$("sosBtn").textContent=`SOS en cours · ${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;if(left<=0){clearInterval(sosTimer);$("sosText").textContent="Bien joué. L'envie a eu le temps de redescendre."; $("sosBtn").textContent="Recommencer mon SOS · 5 min"}},1000)};
+let lastNotified=-1;
+async function enableNotifications(){
+ if(!("Notification" in window)){ $("notifyStatus").textContent="Notifications non prises en charge par ce navigateur.";return}
+ const p=await Notification.requestPermission();
+ if(p==="granted"){$("notifyStatus").textContent="Notifications autorisées. Garde l'application ouverte pour recevoir les rappels horaires.";new Notification("24H SANS TABAC",{body:"Chaque heure sans cigarette est une victoire."})}
+ else $("notifyStatus").textContent="Autorisation refusée. Tu peux l'activer dans les réglages du navigateur.";
+}
+$("notifyBtn").onclick=enableNotifications;
+function hourly(){const hour=Math.floor(elapsed());if(hour>0&&hour!==lastNotified){lastNotified=hour;if("Notification" in window&&Notification.permission==="granted"&&document.visibilityState==="visible"){const m=[...milestones].reverse().find(x=>x.h<=hour);new Notification("24H SANS TABAC · "+hour+" h",{body:m?m.head:"Une heure de plus sans tabac. Continue !",tag:"hourly-"+hour})}}}
+drawTimeline();render();setInterval(()=>{render();hourly()},15000);
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

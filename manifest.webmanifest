@@ -1,0 +1,10 @@
+{
+  "name": "24H SANS TABAC",
+  "short_name": "Sans Tabac",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07110e",
+  "theme_color": "#07110e",
+  "description": "Ton compagnon personnel pour arrêter de fumer."
+}
